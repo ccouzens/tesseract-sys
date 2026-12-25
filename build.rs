@@ -59,17 +59,15 @@ fn find_tesseract_system_lib() -> Vec<String> {
     println!("cargo:rustc-link-search=native={:?}", pk.link_paths[0]);
     println!("cargo:rustc-link-lib=tesseract");
 
-    let mut include_paths = pk.include_paths.clone();
-    include_paths
-        .iter_mut()
-        .map(|x| {
+    pk.include_paths
+        .iter()
+        .cloned()
+        .map(|mut x| {
             if !x.ends_with("include") {
                 x.pop();
             }
-            x
+            x.to_string_lossy().to_string()
         })
-        .map(|x| x.to_string_lossy())
-        .map(|x| x.to_string())
         .collect::<Vec<String>>()
 }
 
