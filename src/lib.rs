@@ -26,7 +26,7 @@ mod tests {
             let text = TessBaseAPIGetUTF8Text(cube);
             assert_eq!(
                 CStr::from_ptr(text).to_str(),
-                Ok(include_str!("../img.txt"))
+                Ok(include_str!("../img.txt").replace("\r\n", "\n").as_str())
             );
             TessDeleteText(text);
             pixFreeData(image);

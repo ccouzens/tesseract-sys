@@ -144,6 +144,12 @@ fn main() {
     println!("cargo:rustc-link-lib=Crypt32");
     #[cfg(target_os = "windows")]
     println!("cargo:rustc-link-lib=Advapi32");
+    #[cfg(target_os = "windows")]
+    println!("cargo:rustc-link-lib=XmlLite");
+    #[cfg(target_os = "windows")]
+    println!("cargo:rustc-link-lib=Secur32");
+    #[cfg(target_os = "windows")]
+    println!("cargo:rustc-link-lib=Iphlpapi");
 
     // Tell cargo to tell rustc to link the system tesseract
     // and leptonica shared libraries.
