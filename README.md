@@ -33,13 +33,7 @@ sudo pacman -S leptonica tesseract tesseract-data-eng clang pkgconf
 ### macOS (Homebrew)
 
 ```bash
-brew install tesseract leptonica pkg-config llvm
-BREW_PREFIX="$(brew --prefix)"
-export PKG_CONFIG_PATH="$BREW_PREFIX/opt/tesseract/lib/pkgconfig:$BREW_PREFIX/opt/leptonica/lib/pkgconfig"
-export LLVM_CONFIG_PATH="$BREW_PREFIX/opt/llvm/bin/llvm-config"
-export LIBCLANG_PATH="$BREW_PREFIX/opt/llvm/lib"
-export BINDGEN_EXTRA_CLANG_ARGS="-I$BREW_PREFIX/include"
-export TESSDATA_PREFIX="$BREW_PREFIX/share/tessdata"
+brew install tesseract leptonica pkg-config
 ```
 
 ### FreeBSD
@@ -47,8 +41,6 @@ export TESSDATA_PREFIX="$BREW_PREFIX/share/tessdata"
 ```bash
 pkg install pkgconf llvm leptonica tesseract tesseract-data
 ```
-
-If `clang-sys` cannot find `libclang.so`, set `LIBCLANG_PATH` to your installed LLVM `lib` directory (e.g. `/usr/local/llvm*/lib`).
 
 ### Android (Termux)
 

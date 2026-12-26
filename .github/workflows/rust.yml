@@ -78,14 +78,7 @@ jobs:
 
       - name: Install dependencies (macOS)
         if: runner.os == 'macOS'
-        run: |
-          brew install tesseract leptonica pkg-config llvm
-          BREW_PREFIX="$(brew --prefix)"
-          echo "PKG_CONFIG_PATH=$BREW_PREFIX/opt/tesseract/lib/pkgconfig:$BREW_PREFIX/opt/leptonica/lib/pkgconfig" >> "$GITHUB_ENV"
-          echo "LLVM_CONFIG_PATH=$BREW_PREFIX/opt/llvm/bin/llvm-config" >> "$GITHUB_ENV"
-          echo "LIBCLANG_PATH=$BREW_PREFIX/opt/llvm/lib" >> "$GITHUB_ENV"
-          echo "BINDGEN_EXTRA_CLANG_ARGS=-I$BREW_PREFIX/include" >> "$GITHUB_ENV"
-          echo "TESSDATA_PREFIX=$BREW_PREFIX/share/tessdata" >> "$GITHUB_ENV"
+        run: brew install tesseract leptonica pkg-config
 
       - name: Cache vcpkg packages (Windows)
         if: runner.os == 'Windows'
@@ -151,9 +144,5 @@ jobs:
             pkg update
             pkg install -y pkgconf rust llvm leptonica tesseract tesseract-data
           run: |
-            LLVM_DIR="$(ls -d /usr/local/llvm*/lib 2>/dev/null | head -n 1)"
-            if [ -n "$LLVM_DIR" ]; then
-              export LIBCLANG_PATH="$LLVM_DIR"
-            fi
             cargo build --verbose
             cargo test --verbose
