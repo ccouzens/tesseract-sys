@@ -4,10 +4,12 @@ version = "0.6.6"
 authors = ["Kevin Kwok <antimatter15@gmail.com>", "Chris Couzens <ccouzens@gmail.com>"]
 description = "Rust Bindings for Tesseract OCR"
 license = "MIT"
-edition = '2018'
+edition = "2024"
+rust-version = "1.85"
 repository = "https://github.com/ccouzens/tesseract-sys"
 keywords = ["OCR", "tesseract"]
 categories = ["external-ffi-bindings", "multimedia::images"]
+exclude = [".github/", ".gitignore", "img.png"]
 links = "tesseract"
 build = "build.rs"
 

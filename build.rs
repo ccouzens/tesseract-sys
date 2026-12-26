@@ -15,11 +15,12 @@ fn find_tesseract_system_lib() -> Vec<String> {
     let vcpkg = || {
         let lib = vcpkg::Config::new().find_package("tesseract").unwrap();
 
-        vec![lib
-            .include_paths
-            .iter()
-            .map(|x| x.to_string_lossy())
-            .collect::<String>()]
+        vec![
+            lib.include_paths
+                .iter()
+                .map(|x| x.to_string_lossy())
+                .collect::<String>(),
+        ]
     };
 
     let include_paths = env::var("TESSERACT_INCLUDE_PATHS").ok();
