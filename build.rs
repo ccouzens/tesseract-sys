@@ -1,10 +1,6 @@
-extern crate bindgen;
-
 use std::env;
 use std::fs;
 use std::path::PathBuf;
-#[cfg(windows)]
-use vcpkg;
 
 #[cfg(windows)]
 fn find_tesseract_system_lib() -> Vec<String> {
@@ -52,15 +48,11 @@ fn find_tesseract_system_lib() -> Vec<String> {
 // set `export PKG_CONFIG_PATH=/path-to-lib/pkgconfig` before.
 #[cfg(any(target_os = "macos", target_os = "linux", target_os = "freebsd"))]
 fn find_tesseract_system_lib() -> Vec<String> {
-    let pk = pkg_config::Config::new()
+    pkg_config::Config::new()
         .atleast_version("4.1")
         .probe("tesseract")
-        .unwrap();
-    // Tell cargo to tell rustc to link the system proj shared library.
-    println!("cargo:rustc-link-search=native={:?}", pk.link_paths[0]);
-    println!("cargo:rustc-link-lib=tesseract");
-
-    pk.include_paths
+        .unwrap()
+        .include_paths
         .iter()
         .cloned()
         .map(|mut x| {
@@ -100,6 +92,7 @@ fn capi_bindings(clang_extra_include: &[String]) -> bindgen::Bindings {
     }
 
     capi_bindings
+        .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .generate()
         .expect("Unable to generate capi bindings")
 }
@@ -124,6 +117,7 @@ fn public_types_bindings(clang_extra_include: &[String]) -> String {
     }
 
     public_types_bindings
+        .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
         .generate()
         .expect("Unable to generate public types bindings")
         .to_string()
