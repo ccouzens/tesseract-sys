@@ -68,7 +68,7 @@ jobs:
         run: |
           sudo apt-get update
           if [ "${{ matrix.ubuntu_clang }}" = "21" ]; then
-            sudo apt-get install -y libleptonica-dev libtesseract-dev clang-21 libclang-21-dev tesseract-ocr-eng
+            sudo apt-get install -y libleptonica-dev libtesseract-dev clang-21 libclang-21-dev tesseract-ocr-eng valgrind
             # Work around rust-lang/rust-bindgen#2682 on Ubuntu 26.04.
             echo "CLANG_PATH=/usr/bin/clang-21" >> "$GITHUB_ENV"
             echo "LIBCLANG_PATH=/usr/lib/llvm-21/lib" >> "$GITHUB_ENV"
@@ -112,6 +112,11 @@ jobs:
         run: cargo build --verbose
       - name: Run tests
         run: cargo test --verbose
+      - name: Run tests under Valgrind
+        if: matrix.name == 'ubuntu-x86_64'
+        env:
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER: valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite,indirect --error-exitcode=1
+        run: cargo test --release --lib
 
   test-archlinux:
     name: Test (archlinux)
