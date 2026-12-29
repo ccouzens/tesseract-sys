@@ -1,6 +1,6 @@
 [package]
 name = "tesseract-sys"
-version = "1.0.0"
+version = "1.0.1"
 authors = ["Kevin Kwok <antimatter15@gmail.com>", "Chris Couzens <ccouzens@gmail.com>"]
 description = "Rust Bindings for Tesseract OCR"
 license = "MIT"
@@ -19,6 +19,6 @@ leptonica-sys = "1.1.0"
 [build-dependencies]
 bindgen = "0.73.2"
 [target.'cfg(windows)'.build-dependencies]
-vcpkg = "0.2.8"
+vcpkg = "0.2.15"
 [target.'cfg(any(target_os="macos", target_os="linux", target_os="freebsd"))'.build-dependencies]
 pkg-config = "0.3.19"
