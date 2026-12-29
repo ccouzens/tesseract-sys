@@ -1,8 +1,27 @@
 # tesseract-sys
 
-Rust bindings for [Tesseract](https://github.com/tesseract-ocr/tesseract). Requires version `4.1.0` or newer.
+[![crates.io](https://img.shields.io/crates/v/tesseract-sys.svg)](https://crates.io/crates/tesseract-sys)
+[![docs.rs](https://docs.rs/tesseract-sys/badge.svg)](https://docs.rs/tesseract-sys)
+[![CI](https://github.com/ccouzens/tesseract-sys/actions/workflows/rust.yml/badge.svg)](https://github.com/ccouzens/tesseract-sys/actions/workflows/rust.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-CI tests on Linux (Ubuntu x86_64, Ubuntu arm64, Arch Linux), macOS (arm64), Windows (x64 `vcpkg` dynamic and static), and FreeBSD 14.
+Raw Rust FFI bindings for the system [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) C API (`links = "tesseract"`), generated with `bindgen` and reusing Leptonica types from [`leptonica-sys`](https://crates.io/crates/leptonica-sys). Requires Tesseract `4.1.0` or newer.
+
+For a safe, thin Rust wrapper over these bindings, use [`tesseract-plumbing`](https://crates.io/crates/tesseract-plumbing).
+
+## Ecosystem
+
+Part of a minimal, layered set of system-linked Rust bindings for Leptonica and Tesseract:
+
+```
+leptonica-sys ──┬──► leptonica-plumbing
+                │              │
+                └──► tesseract-sys ──► tesseract-plumbing
+```
+
+- **Rust edition:** 2024 (MSRV `1.85`)
+- **Build model:** Links against system Tesseract and Leptonica via `pkg-config` (Unix) or `vcpkg` (Windows); no build-time downloads
+- **CI:** Tested on Ubuntu (`x86_64` and `arm64`), Arch Linux, macOS (`arm64`), Windows (`x64` `vcpkg` dynamic and static), and FreeBSD 14, with Valgrind leak checks on `ubuntu-x86_64`
 
 ## Building
 
