@@ -142,7 +142,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Build and test in FreeBSD VM
-        uses: vmactions/freebsd-vm@v1.6.1
+        uses: vmactions/freebsd-vm@v1.6.2
         with:
           release: "14"
           prepare: |
